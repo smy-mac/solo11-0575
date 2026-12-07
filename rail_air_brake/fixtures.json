@@ -1,0 +1,1056 @@
+[
+  {
+    "seed": {
+      "scene": "demo-joint-wave-open",
+      "mode": "joint",
+      "rule_version": 1,
+      "seed": {
+        "supply": 0,
+        "cars": [
+          {
+            "pipe": 4,
+            "aux": 4,
+            "cyl": 0,
+            "gap": 1
+          },
+          {
+            "pipe": 4,
+            "aux": 4,
+            "cyl": 0,
+            "gap": 1
+          },
+          {
+            "pipe": 4,
+            "aux": 4,
+            "cyl": 0,
+            "gap": 1
+          }
+        ]
+      }
+    },
+    "events": [
+      {
+        "op": "step",
+        "input": {
+          "scene": "demo-joint-wave-open",
+          "key": "e1",
+          "expected_version": 0,
+          "expected_tick": 0,
+          "target": 0
+        },
+        "checks": {
+          "inventory.P0": 2,
+          "inventory.P1": 2,
+          "inventory.P2": 4,
+          "inventory.V": 4,
+          "pipe.edges.0.flow": -2,
+          "pipe.edges.1.flow": 0,
+          "accounting.total": 24,
+          "cylinders.0.F": 2,
+          "cylinders.1.F": 2,
+          "cylinders.2.F": 0
+        }
+      },
+      {
+        "op": "step",
+        "input": {
+          "scene": "demo-joint-wave-open",
+          "key": "e2",
+          "expected_version": 1,
+          "expected_tick": 1,
+          "target": 0
+        },
+        "checks": {
+          "inventory.P0": 1,
+          "inventory.P1": 2,
+          "inventory.P2": 3,
+          "inventory.V": 6,
+          "pipe.edges.0.flow": -1,
+          "pipe.edges.1.flow": -1,
+          "inventory.C0": 4,
+          "inventory.C1": 4,
+          "inventory.C2": 2,
+          "cylinders.0.F": 6,
+          "cylinders.1.F": 6,
+          "cylinders.2.F": 2
+        }
+      }
+    ]
+  },
+  {
+    "seed": {
+      "scene": "demo-joint-wave-isolated",
+      "mode": "joint",
+      "rule_version": 1,
+      "seed": {
+        "supply": 0,
+        "cars": [
+          {
+            "pipe": 4,
+            "aux": 4,
+            "cyl": 0,
+            "gap": 1
+          },
+          {
+            "pipe": 4,
+            "aux": 4,
+            "cyl": 0,
+            "gap": 1
+          },
+          {
+            "pipe": 4,
+            "aux": 4,
+            "cyl": 0,
+            "gap": 1
+          }
+        ]
+      }
+    },
+    "events": [
+      {
+        "op": "pipe set",
+        "input": {
+          "scene": "demo-joint-wave-isolated",
+          "key": "e1",
+          "expected_version": 0,
+          "expected_tick": 0,
+          "kind": "edge",
+          "index": 1,
+          "open": false
+        },
+        "checks": {}
+      },
+      {
+        "op": "step",
+        "input": {
+          "scene": "demo-joint-wave-isolated",
+          "key": "e2",
+          "expected_version": 1,
+          "expected_tick": 0,
+          "target": 0
+        },
+        "checks": {
+          "inventory.P0": 2,
+          "inventory.P1": 2,
+          "inventory.P2": 4,
+          "inventory.V": 4,
+          "pipe.edges.0.flow": -2,
+          "pipe.edges.1.flow": 0,
+          "accounting.total": 24,
+          "cylinders.0.F": 2,
+          "cylinders.1.F": 2,
+          "cylinders.2.F": 0
+        }
+      },
+      {
+        "op": "step",
+        "input": {
+          "scene": "demo-joint-wave-isolated",
+          "key": "e3",
+          "expected_version": 2,
+          "expected_tick": 1,
+          "target": 0
+        },
+        "checks": {
+          "inventory.P0": 1,
+          "inventory.P1": 1,
+          "inventory.P2": 4,
+          "inventory.V": 6,
+          "pipe.edges.0.flow": -1,
+          "pipe.edges.1.flow": 0,
+          "inventory.C0": 4,
+          "inventory.C1": 4,
+          "inventory.C2": 0,
+          "cylinders.0.F": 6,
+          "cylinders.1.F": 6,
+          "cylinders.2.F": 0
+        }
+      },
+      {
+        "op": "step",
+        "input": {
+          "scene": "demo-joint-wave-isolated",
+          "key": "e4",
+          "expected_version": 3,
+          "expected_tick": 2,
+          "target": 0
+        },
+        "checks": {
+          "inventory.P2": 4,
+          "cylinders.2.F": 0
+        }
+      },
+      {
+        "op": "pipe set",
+        "input": {
+          "scene": "demo-joint-wave-isolated",
+          "key": "e5",
+          "expected_version": 4,
+          "expected_tick": 3,
+          "kind": "edge",
+          "index": 1,
+          "open": true
+        },
+        "checks": {}
+      },
+      {
+        "op": "step",
+        "input": {
+          "scene": "demo-joint-wave-isolated",
+          "key": "e6",
+          "expected_version": 5,
+          "expected_tick": 3,
+          "target": 0
+        },
+        "checks": {
+          "inventory.P0": 0,
+          "inventory.P1": 2,
+          "inventory.P2": 3,
+          "inventory.V": 7,
+          "pipe.edges.0.flow": 0,
+          "pipe.edges.1.flow": -1,
+          "inventory.C2": 2,
+          "cylinders.2.F": 2,
+          "balances.C2": {
+            "A2": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "seed": {
+      "scene": "demo-pipe-wave-open",
+      "mode": "pipe",
+      "rule_version": 1,
+      "seed": {
+        "supply": 0,
+        "cars": [
+          {
+            "pipe": 4
+          },
+          {
+            "pipe": 4
+          },
+          {
+            "pipe": 4
+          }
+        ]
+      }
+    },
+    "events": [
+      {
+        "op": "pipe step",
+        "input": {
+          "scene": "demo-pipe-wave-open",
+          "key": "e1",
+          "expected_version": 0,
+          "expected_tick": 0,
+          "target": 0
+        },
+        "checks": {
+          "inventory.P0": 2,
+          "inventory.P1": 2,
+          "inventory.P2": 4,
+          "inventory.V": 4,
+          "pipe.edges.0.flow": -2,
+          "pipe.edges.1.flow": 0
+        }
+      },
+      {
+        "op": "pipe step",
+        "input": {
+          "scene": "demo-pipe-wave-open",
+          "key": "e2",
+          "expected_version": 1,
+          "expected_tick": 1,
+          "target": 0
+        },
+        "checks": {
+          "inventory.P0": 1,
+          "inventory.P1": 2,
+          "inventory.P2": 3,
+          "inventory.V": 6,
+          "pipe.edges.0.flow": -1,
+          "pipe.edges.1.flow": -1
+        }
+      }
+    ]
+  },
+  {
+    "seed": {
+      "scene": "demo-pipe-wave-isolated",
+      "mode": "pipe",
+      "rule_version": 1,
+      "seed": {
+        "supply": 0,
+        "cars": [
+          {
+            "pipe": 4
+          },
+          {
+            "pipe": 4
+          },
+          {
+            "pipe": 4
+          }
+        ]
+      }
+    },
+    "events": [
+      {
+        "op": "pipe set",
+        "input": {
+          "scene": "demo-pipe-wave-isolated",
+          "key": "e1",
+          "expected_version": 0,
+          "expected_tick": 0,
+          "kind": "edge",
+          "index": 1,
+          "open": false
+        },
+        "checks": {}
+      },
+      {
+        "op": "pipe step",
+        "input": {
+          "scene": "demo-pipe-wave-isolated",
+          "key": "e2",
+          "expected_version": 1,
+          "expected_tick": 0,
+          "target": 0
+        },
+        "checks": {
+          "inventory.P0": 2,
+          "inventory.P1": 2,
+          "inventory.P2": 4,
+          "inventory.V": 4,
+          "pipe.edges.0.flow": -2,
+          "pipe.edges.1.flow": 0
+        }
+      },
+      {
+        "op": "pipe step",
+        "input": {
+          "scene": "demo-pipe-wave-isolated",
+          "key": "e3",
+          "expected_version": 2,
+          "expected_tick": 1,
+          "target": 0
+        },
+        "checks": {
+          "inventory.P0": 1,
+          "inventory.P1": 1,
+          "inventory.P2": 4,
+          "inventory.V": 6,
+          "pipe.edges.0.flow": -1,
+          "pipe.edges.1.flow": 0
+        }
+      },
+      {
+        "op": "pipe step",
+        "input": {
+          "scene": "demo-pipe-wave-isolated",
+          "key": "e4",
+          "expected_version": 3,
+          "expected_tick": 2,
+          "target": 0
+        },
+        "checks": {
+          "inventory.P2": 4
+        }
+      },
+      {
+        "op": "pipe set",
+        "input": {
+          "scene": "demo-pipe-wave-isolated",
+          "key": "e5",
+          "expected_version": 4,
+          "expected_tick": 3,
+          "kind": "edge",
+          "index": 1,
+          "open": true
+        },
+        "checks": {}
+      },
+      {
+        "op": "pipe step",
+        "input": {
+          "scene": "demo-pipe-wave-isolated",
+          "key": "e6",
+          "expected_version": 5,
+          "expected_tick": 3,
+          "target": 0
+        },
+        "checks": {
+          "inventory.P0": 0,
+          "inventory.P1": 2,
+          "inventory.P2": 3,
+          "inventory.V": 7,
+          "pipe.edges.0.flow": 0,
+          "pipe.edges.1.flow": -1
+        }
+      }
+    ]
+  },
+  {
+    "seed": {
+      "scene": "demo-joint-charge",
+      "mode": "joint",
+      "rule_version": 1,
+      "seed": {
+        "supply": 8,
+        "cars": [
+          {
+            "pipe": 5,
+            "aux": 4,
+            "cyl": 0,
+            "gap": 1
+          }
+        ]
+      }
+    },
+    "events": [
+      {
+        "op": "step",
+        "input": {
+          "scene": "demo-joint-charge",
+          "key": "e1",
+          "expected_version": 0,
+          "expected_tick": 0,
+          "target": null
+        },
+        "checks": {
+          "valves.0.mode": "CHARGE",
+          "valves.0.latched": false,
+          "accounting.total": 17,
+          "inventory.P0": 4,
+          "inventory.A0": 5,
+          "inventory.C0": 0,
+          "cylinders.0.F": 0
+        }
+      }
+    ]
+  },
+  {
+    "seed": {
+      "scene": "demo-joint-recovery",
+      "mode": "joint",
+      "rule_version": 1,
+      "seed": {
+        "supply": 8,
+        "cars": [
+          {
+            "pipe": 5,
+            "aux": 4,
+            "cyl": 0,
+            "gap": 1
+          }
+        ]
+      }
+    },
+    "events": [
+      {
+        "op": "pipe set",
+        "input": {
+          "scene": "demo-joint-recovery",
+          "key": "e1",
+          "expected_version": 0,
+          "expected_tick": 0,
+          "kind": "leak",
+          "index": 0,
+          "rate": 4
+        },
+        "checks": {}
+      },
+      {
+        "op": "step",
+        "input": {
+          "scene": "demo-joint-recovery",
+          "key": "e2",
+          "expected_version": 1,
+          "expected_tick": 0,
+          "target": null
+        },
+        "checks": {
+          "valves.0.latched": true,
+          "accounting.total": 17,
+          "inventory.P0": 1,
+          "inventory.A0": 1,
+          "inventory.C0": 3,
+          "cylinders.0.F": 4,
+          "inventory.V": 4
+        }
+      },
+      {
+        "op": "pipe set",
+        "input": {
+          "scene": "demo-joint-recovery",
+          "key": "e3",
+          "expected_version": 2,
+          "expected_tick": 1,
+          "kind": "leak",
+          "index": 0,
+          "rate": 0
+        },
+        "checks": {}
+      },
+      {
+        "op": "cylinder set",
+        "input": {
+          "scene": "demo-joint-recovery",
+          "key": "e4",
+          "expected_version": 3,
+          "expected_tick": 1,
+          "index": 0,
+          "blocked": true
+        },
+        "checks": {}
+      },
+      {
+        "op": "step",
+        "input": {
+          "scene": "demo-joint-recovery",
+          "key": "e5",
+          "expected_version": 4,
+          "expected_tick": 1,
+          "target": 5
+        },
+        "checks": {
+          "valves.0.mode": "PURGE",
+          "inventory.P0": 5,
+          "inventory.C0": 3,
+          "cylinders.0.F": 4,
+          "inventory.S": 4
+        }
+      },
+      {
+        "op": "valve reset",
+        "input": {
+          "scene": "demo-joint-recovery",
+          "key": "e6",
+          "expected_version": 5,
+          "expected_tick": 2,
+          "index": 0
+        },
+        "checks": {},
+        "error": "RESET_BLOCKED"
+      },
+      {
+        "op": "cylinder set",
+        "input": {
+          "scene": "demo-joint-recovery",
+          "key": "e7",
+          "expected_version": 5,
+          "expected_tick": 2,
+          "index": 0,
+          "blocked": false
+        },
+        "checks": {}
+      },
+      {
+        "op": "step",
+        "input": {
+          "scene": "demo-joint-recovery",
+          "key": "e8",
+          "expected_version": 6,
+          "expected_tick": 2,
+          "target": 5
+        },
+        "checks": {
+          "inventory.C0": 2,
+          "cylinders.0.F": 2,
+          "inventory.V": 5
+        },
+        "interrupt": true
+      },
+      {
+        "op": "step",
+        "input": {
+          "scene": "demo-joint-recovery",
+          "key": "e9",
+          "expected_version": 7,
+          "expected_tick": 3,
+          "target": 5
+        },
+        "checks": {
+          "inventory.C0": 1,
+          "cylinders.0.F": 0,
+          "inventory.V": 6
+        }
+      },
+      {
+        "op": "valve reset",
+        "input": {
+          "scene": "demo-joint-recovery",
+          "key": "e10",
+          "expected_version": 8,
+          "expected_tick": 4,
+          "index": 0
+        },
+        "checks": {
+          "latched": false
+        }
+      },
+      {
+        "op": "step",
+        "input": {
+          "scene": "demo-joint-recovery",
+          "key": "e11",
+          "expected_version": 9,
+          "expected_tick": 4,
+          "target": 5
+        },
+        "checks": {
+          "valves.0.latched": false,
+          "inventory.P0": 4,
+          "inventory.A0": 2,
+          "inventory.C0": 1,
+          "cylinders.0.F": 0,
+          "inventory.S": 4,
+          "inventory.V": 6
+        }
+      }
+    ]
+  },
+  {
+    "seed": {
+      "scene": "demo-joint-clamp",
+      "mode": "joint",
+      "rule_version": 1,
+      "seed": {
+        "supply": 8,
+        "cars": [
+          {
+            "pipe": 3,
+            "aux": 4,
+            "cyl": 0,
+            "gap": 2
+          }
+        ]
+      }
+    },
+    "events": [
+      {
+        "op": "step",
+        "input": {
+          "scene": "demo-joint-clamp",
+          "key": "e1",
+          "expected_version": 0,
+          "expected_tick": 0,
+          "target": null
+        },
+        "checks": {
+          "inventory.C0": 2,
+          "cylinders.0.F": 0,
+          "cylinders.0.X": 2
+        }
+      },
+      {
+        "op": "step",
+        "input": {
+          "scene": "demo-joint-clamp",
+          "key": "e2",
+          "expected_version": 1,
+          "expected_tick": 1,
+          "target": null
+        },
+        "checks": {
+          "inventory.C0": 4,
+          "cylinders.0.F": 4,
+          "cylinders.0.X": 4
+        }
+      }
+    ]
+  },
+  {
+    "seed": {
+      "scene": "demo-joint-short",
+      "mode": "joint",
+      "rule_version": 1,
+      "seed": {
+        "supply": 8,
+        "cars": [
+          {
+            "pipe": 3,
+            "aux": 1,
+            "cyl": 0,
+            "gap": 2
+          }
+        ]
+      }
+    },
+    "events": [
+      {
+        "op": "step",
+        "input": {
+          "scene": "demo-joint-short",
+          "key": "e1",
+          "expected_version": 0,
+          "expected_tick": 0,
+          "target": null
+        },
+        "checks": {
+          "valves.0.actual": 1,
+          "valves.0.reasons": [
+            "AUX_SHORT"
+          ],
+          "cylinders.0.mode": "TAKEUP",
+          "balances.C0": {
+            "A0": 1
+          },
+          "inventory.A0": 0,
+          "inventory.C0": 1,
+          "cylinders.0.F": 0,
+          "cylinders.0.X": 1
+        }
+      },
+      {
+        "op": "step",
+        "input": {
+          "scene": "demo-joint-short",
+          "key": "e2",
+          "expected_version": 1,
+          "expected_tick": 1,
+          "target": 6
+        },
+        "checks": {
+          "inventory.P0": 4,
+          "inventory.A0": 2,
+          "inventory.C0": 1,
+          "inventory.S": 5
+        }
+      },
+      {
+        "op": "step",
+        "input": {
+          "scene": "demo-joint-short",
+          "key": "e3",
+          "expected_version": 2,
+          "expected_tick": 2,
+          "target": 6
+        },
+        "checks": {
+          "inventory.P0": 4,
+          "inventory.A0": 4,
+          "inventory.C0": 1,
+          "inventory.S": 3
+        }
+      },
+      {
+        "op": "step",
+        "input": {
+          "scene": "demo-joint-short",
+          "key": "e4",
+          "expected_version": 3,
+          "expected_tick": 3,
+          "target": 2
+        },
+        "checks": {
+          "inventory.C0": 3,
+          "cylinders.0.F": 2,
+          "cylinders.0.X": 3
+        }
+      },
+      {
+        "op": "step",
+        "input": {
+          "scene": "demo-joint-short",
+          "key": "e5",
+          "expected_version": 4,
+          "expected_tick": 4,
+          "target": null
+        },
+        "checks": {
+          "balances.C0": {
+            "A0": 1,
+            "S": 4
+          },
+          "balances.V": {
+            "S": 1,
+            "P0": 1
+          },
+          "inventory.A0": 0,
+          "inventory.C0": 5,
+          "cylinders.0.F": 4,
+          "cylinders.0.X": 4,
+          "inventory.V": 2
+        }
+      }
+    ]
+  },
+  {
+    "seed": {
+      "scene": "demo-valve-service",
+      "mode": "valve",
+      "rule_version": 1,
+      "seed": {
+        "pipe": 3,
+        "aux": 4,
+        "cyl": 0
+      }
+    },
+    "events": [
+      {
+        "op": "valve step",
+        "input": {
+          "scene": "demo-valve-service",
+          "key": "e1",
+          "expected_version": 0,
+          "expected_tick": 0,
+          "pipe": 3
+        },
+        "checks": {
+          "inventory.A0": 2,
+          "inventory.C0": 2
+        }
+      }
+    ]
+  },
+  {
+    "seed": {
+      "scene": "demo-valve-recovery",
+      "mode": "valve",
+      "rule_version": 1,
+      "seed": {
+        "pipe": 5,
+        "aux": 4,
+        "cyl": 0
+      }
+    },
+    "events": [
+      {
+        "op": "valve step",
+        "input": {
+          "scene": "demo-valve-recovery",
+          "key": "e1",
+          "expected_version": 0,
+          "expected_tick": 0,
+          "pipe": 1
+        },
+        "checks": {
+          "inventory.P0": 1,
+          "inventory.A0": 1,
+          "inventory.C0": 3
+        }
+      },
+      {
+        "op": "cylinder set",
+        "input": {
+          "scene": "demo-valve-recovery",
+          "key": "e2",
+          "expected_version": 1,
+          "expected_tick": 1,
+          "index": 0,
+          "blocked": true
+        },
+        "checks": {}
+      },
+      {
+        "op": "valve step",
+        "input": {
+          "scene": "demo-valve-recovery",
+          "key": "e3",
+          "expected_version": 2,
+          "expected_tick": 1,
+          "pipe": 5
+        },
+        "checks": {
+          "inventory.P0": 5,
+          "inventory.C0": 3
+        }
+      },
+      {
+        "op": "valve reset",
+        "input": {
+          "scene": "demo-valve-recovery",
+          "key": "e4",
+          "expected_version": 3,
+          "expected_tick": 2,
+          "index": 0
+        },
+        "checks": {},
+        "error": "RESET_BLOCKED"
+      },
+      {
+        "op": "cylinder set",
+        "input": {
+          "scene": "demo-valve-recovery",
+          "key": "e5",
+          "expected_version": 3,
+          "expected_tick": 2,
+          "index": 0,
+          "blocked": false
+        },
+        "checks": {}
+      },
+      {
+        "op": "valve step",
+        "input": {
+          "scene": "demo-valve-recovery",
+          "key": "e6",
+          "expected_version": 4,
+          "expected_tick": 2,
+          "pipe": 5
+        },
+        "checks": {
+          "inventory.C0": 2
+        }
+      },
+      {
+        "op": "valve step",
+        "input": {
+          "scene": "demo-valve-recovery",
+          "key": "e7",
+          "expected_version": 5,
+          "expected_tick": 3,
+          "pipe": 5
+        },
+        "checks": {
+          "inventory.C0": 1
+        }
+      },
+      {
+        "op": "valve reset",
+        "input": {
+          "scene": "demo-valve-recovery",
+          "key": "e8",
+          "expected_version": 6,
+          "expected_tick": 4,
+          "index": 0
+        },
+        "checks": {
+          "latched": false
+        }
+      }
+    ]
+  },
+  {
+    "seed": {
+      "scene": "demo-cylinder-gap-1",
+      "mode": "cylinder",
+      "rule_version": 1,
+      "seed": {
+        "cyl": 0,
+        "gap": 1
+      }
+    },
+    "events": [
+      {
+        "op": "cylinder step",
+        "input": {
+          "scene": "demo-cylinder-gap-1",
+          "key": "e1",
+          "expected_version": 0,
+          "expected_tick": 0,
+          "feed": 2,
+          "release": false
+        },
+        "checks": {
+          "feed.actual": 2,
+          "inventory.C0": 2,
+          "cylinders.0.F": 2,
+          "cylinders.0.X": 2
+        }
+      }
+    ]
+  },
+  {
+    "seed": {
+      "scene": "demo-cylinder-gap-2",
+      "mode": "cylinder",
+      "rule_version": 1,
+      "seed": {
+        "cyl": 0,
+        "gap": 2
+      }
+    },
+    "events": [
+      {
+        "op": "cylinder step",
+        "input": {
+          "scene": "demo-cylinder-gap-2",
+          "key": "e1",
+          "expected_version": 0,
+          "expected_tick": 0,
+          "feed": 2,
+          "release": false
+        },
+        "checks": {
+          "feed.actual": 2,
+          "inventory.C0": 2,
+          "cylinders.0.F": 0,
+          "cylinders.0.X": 2
+        }
+      }
+    ]
+  },
+  {
+    "seed": {
+      "scene": "demo-cylinder-vent-clear",
+      "mode": "cylinder",
+      "rule_version": 1,
+      "seed": {
+        "cyl": 3,
+        "gap": 1
+      }
+    },
+    "events": [
+      {
+        "op": "cylinder step",
+        "input": {
+          "scene": "demo-cylinder-vent-clear",
+          "key": "e1",
+          "expected_version": 0,
+          "expected_tick": 0,
+          "feed": 0,
+          "release": true
+        },
+        "checks": {
+          "inventory.C0": 2,
+          "cylinders.0.F": 2
+        }
+      }
+    ]
+  },
+  {
+    "seed": {
+      "scene": "demo-cylinder-vent-blocked",
+      "mode": "cylinder",
+      "rule_version": 1,
+      "seed": {
+        "cyl": 3,
+        "gap": 1
+      }
+    },
+    "events": [
+      {
+        "op": "cylinder set",
+        "input": {
+          "scene": "demo-cylinder-vent-blocked",
+          "key": "e1",
+          "expected_version": 0,
+          "expected_tick": 0,
+          "index": 0,
+          "blocked": true
+        },
+        "checks": {}
+      },
+      {
+        "op": "cylinder step",
+        "input": {
+          "scene": "demo-cylinder-vent-blocked",
+          "key": "e2",
+          "expected_version": 1,
+          "expected_tick": 0,
+          "feed": 0,
+          "release": true
+        },
+        "checks": {
+          "inventory.C0": 3,
+          "cylinders.0.F": 4
+        }
+      }
+    ]
+  }
+]
