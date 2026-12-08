@@ -65,13 +65,22 @@ class Store:
             raise Error('NOT_FOUND', scene=name)
         return row
 
+    def _tables(self):
+        return {row[0] for row in self.db.execute(
+            "SELECT name FROM sqlite_master WHERE type='table'")}
+
     def entities(self, name, decode=json.loads):
-        return {table: {row['id']: decode(row['body']) for row in self.db.execute(
-            f'SELECT id,body FROM {table} WHERE scene=? ORDER BY id', (name,))}
+        existing = self._tables()
+        return {table: ({row['id']: decode(row['body']) for row in self.db.execute(
+                    f'SELECT id,body FROM {table} WHERE scene=? ORDER BY id', (name,))}
+                if table in existing else {})
                 for table in scene.ENTITIES}
 
     def save(self, name, data):
+        existing = self._tables()
         for table, rows in data.items():
+            if table not in existing or not rows:
+                continue
             self.db.executemany(f'''INSERT INTO {table} VALUES (?,?,?)
                 ON CONFLICT(scene,id) DO UPDATE SET body=excluded.body''',
                                 [(name, key, canonical(value)) for key, value in rows.items()])

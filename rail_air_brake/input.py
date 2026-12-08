@@ -64,7 +64,22 @@ def seed(value):
     mode, data = value['mode'], value['seed']
     if mode not in ('joint', 'pipe', 'valve', 'cylinder'):
         invalid('mode')
-    if mode in ('joint', 'pipe'):
+    if mode == 'joint':
+        if type(data) is not dict or not {'supply', 'cars'} <= set(data) or \
+                set(data) - {'supply', 'cars', 'recovery', 'recovery_capacity'}:
+            invalid('fields')
+        integer(data['supply'], 0, 64, 'supply')
+        cars = data['cars']
+        if type(cars) is not list or not 1 <= len(cars) <= 12:
+            invalid('cars')
+        if 'recovery' in data:
+            recovery = data['recovery']
+            if type(recovery) is not dict or set(recovery) != {'capacity'}:
+                invalid('recovery')
+            integer(recovery['capacity'], 1, 8, 'recovery.capacity')
+        if 'recovery_capacity' in data:
+            integer(data['recovery_capacity'], 1, 8, 'recovery_capacity')
+    elif mode == 'pipe':
         fields(data, 'supply cars')
         integer(data['supply'], 0, 64, 'supply')
         cars = data['cars']
@@ -94,7 +109,18 @@ def envelope(event):
         identifier(event.get(field), field)
 
 
+RECOVERY_STEP_KEYS = {
+    'intake', 'recovery', 'split', 'intake_mode', 'recovery_mode', 'control',
+    'source', 'use_recovery',
+    'only_original', 'original_only', 'supply_only', 'recovery_only',
+    'supply_in', 'recovery_in', 'from_supply', 'from_recovery',
+}
+
+
 def event_fields(op, event, count):
+    if op == 'step':
+        _step_fields(event)
+        return
     extra = {'step': 'target', 'pipe step': 'target', 'valve step': 'pipe',
              'cylinder step': 'feed release', 'cylinder set': 'index blocked',
              'valve reset': 'index'}
@@ -119,3 +145,44 @@ def event_fields(op, event, count):
             boolean(event[field], field)
     if event.get('release') and event['feed']:
         invalid('feed')
+
+
+def _step_fields(event):
+    """Validation for the joint ``step`` op, including the optional intake directive."""
+    required = {'scene', 'key', 'expected_version', 'expected_tick', 'target'}
+    if type(event) is not dict or not required <= set(event) or \
+            set(event) - required - RECOVERY_STEP_KEYS:
+        invalid('fields')
+    for field in ('expected_version', 'expected_tick'):
+        if type(event[field]) is not int or event[field] < 0:
+            invalid(field)
+    target = event['target']
+    if target is not None:
+        integer(target, 0, 8, 'target')
+    intake = event.get('intake')
+    if intake is not None and not isinstance(intake, (dict, str)):
+        invalid('intake')
+    recovery_raw = event.get('recovery')
+    if recovery_raw is not None and not isinstance(recovery_raw, (dict, str, int)):
+        invalid('recovery')
+    if isinstance(recovery_raw, int) and (isinstance(recovery_raw, bool) or recovery_raw < 0):
+        invalid('recovery')
+    if isinstance(intake, dict) and intake.get('mode') is not None and \
+            not isinstance(intake['mode'], str):
+        invalid('intake.mode')
+    for field in ('supply_in', 'recovery_in', 'from_supply', 'from_recovery'):
+        if field in event and (type(event[field]) is not int or event[field] < 0):
+            invalid(field)
+    for field in ('only_original', 'original_only', 'supply_only', 'recovery_only'):
+        if field in event:
+            boolean(event[field], field)
+    if 'intake_mode' in event and not isinstance(event['intake_mode'], str):
+        invalid('intake_mode')
+    for field in ('recovery_mode', 'control', 'source'):
+        if field in event and not isinstance(event[field], str):
+            invalid(field)
+    if 'use_recovery' in event:
+        boolean(event['use_recovery'], 'use_recovery')
+    split = event.get('split')
+    if split is not None and type(split) is not dict:
+        invalid('split')

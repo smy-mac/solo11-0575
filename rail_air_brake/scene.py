@@ -1,11 +1,12 @@
 from collections import Counter
 
-from . import cylinder, pipe, valve
+from . import cylinder, pipe, recovery, valve
+from .input import Error
 from .ledger import Ledger, require
 
 
 ENTITIES = ('supply', 'nodes', 'edges', 'aux', 'valves', 'cylinders', 'rigs', 'vents',
-            'sinks', 'labels')
+            'sinks', 'labels', recovery.TABLE)
 
 
 def initial(document, cars):
@@ -39,6 +40,12 @@ def initial(document, cars):
         data['labels'][label] = dict(order=position, amount=quantity, synthetic=False)
         if quantity:
             locations[label][label] = quantity
+    recovery_spec = document['seed'].get('recovery') if mode == 'joint' else None
+    if recovery_spec is None and mode == 'joint' and 'recovery_capacity' in document['seed']:
+        recovery_spec = {'capacity': document['seed']['recovery_capacity']}
+    if recovery_spec is not None:
+        box = recovery.RecoveryBox.initial(recovery_spec['capacity'], locations)
+        data[recovery.TABLE] = {recovery.ROW: box.serialize()}
     return data
 
 
@@ -57,7 +64,18 @@ def ordered(rows):
 
 def advance(mode, count, data, op, event, version):
     labels = data['labels']
-    ledger = Ledger(balances(data), sorted(labels, key=lambda name: labels[name]['order']))
+    rec = recovery.box_from_data(data)
+    directive = recovery.parse_directive(event) if op == 'step' else None
+    if rec is None and directive is not None and directive['mode'] == recovery.MODE_SPLIT \
+            and directive['recovery'] > 0:
+        raise Error('INVALID_INPUT', field='intake.split.recovery',
+                    reason='NO_RECOVERY_BOX')
+    balance_map = balances(data)
+    if rec is not None:
+        # The box is a real ledger container; its label lots are mirrored from
+        # the mark layer and kept in sync by recovery-aware movements.
+        balance_map[recovery.BOX] = rec.box_lots()
+    ledger = Ledger(balance_map, sorted(labels, key=lambda name: labels[name]['order']))
     result = {}
     index = str(event.get('index', 0))
     if op == 'pipe set':
@@ -74,7 +92,10 @@ def advance(mode, count, data, op, event, version):
     else:
         label = f'B{version}'
         if mode in ('joint', 'pipe'):
-            result['pipe'] = pipe.propagate(ledger, ordered(data['nodes']), ordered(data['edges']), event['target'])
+            result['pipe'] = pipe.propagate(
+                ledger, ordered(data['nodes']), ordered(data['edges']), event['target'],
+                rec=rec if mode == 'joint' else None,
+                directive=directive if mode == 'joint' else None)
         if mode == 'valve':
             ledger.move('valve', 'boundary', 'P0', 'RETURN', ledger.amount('P0'), 'SYNTHETIC_RETURN')
             ledger.inject('valve', 'P0', label, event['pipe'])
@@ -83,7 +104,8 @@ def advance(mode, count, data, op, event, version):
             ledger.checkpoint()
         if mode in ('joint', 'valve'):
             result['valves'] = [valve.distribute(ledger, i, data['valves'][str(i)],
-                                               data['nodes'][str(i)]['sample']) for i in range(count)]
+                                               data['nodes'][str(i)]['sample'], rec=rec)
+                                for i in range(count)]
             ledger.checkpoint()
         if mode == 'cylinder':
             amount = min(event['feed'], 6 - ledger.amount('C0'))
@@ -98,8 +120,11 @@ def advance(mode, count, data, op, event, version):
                 decision = result['valves'][i] if mode != 'cylinder' else event
                 feed_entry = result['feed']['entry'] if mode == 'cylinder' else decision['entry']
                 result['cylinders'].append(cylinder.execute(ledger, i, data['vents'][str(i)]['blocked'],
-                                                          decision['release'], data['rigs'].get(str(i)), feed_entry))
+                                                          decision['release'], data['rigs'].get(str(i)),
+                                                          feed_entry, rec=rec))
     ledger.verify()
+    if rec is not None:
+        rec.assert_matches(ledger)
     totals = Counter()
     for container, lots in ledger.balances.items():
         cap = {'P': 8, 'A': 8, 'C': 6, 'S': 64}.get(container[0])
@@ -109,6 +134,11 @@ def advance(mode, count, data, op, event, version):
     injected = sum(row['amount'] for row in labels.values() if row['synthetic'])
     require(totals == Counter({label: row['amount'] for label, row in labels.items()}))
     require(sum(totals.values()) == initial_total + injected)
+    if rec is not None:
+        # Persist the reuse-history dimension; the label lots above are already
+        # persisted through the regular entity tables.
+        data[recovery.TABLE][recovery.ROW] = rec.serialize()
+        result['recovery'] = rec.report()
     result.update(inventory={key: sum(value.values()) for key, value in ledger.balances.items()},
                   balances=ledger.balances,
                   accounting=dict(initial=initial_total, injected=injected, total=sum(totals.values()),

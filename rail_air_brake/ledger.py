@@ -54,6 +54,22 @@ class Ledger:
         self.put(dest, lots)
         return self.movement(domain, phase, source, dest, lots, reason, **data)
 
+    def move_lots(self, domain, phase, source, dest, lots, reason, **data):
+        """Move a predetermined ``{label: amount}`` lot map exactly.
+
+        Used by the recovery router, which decides per cell where the gas goes
+        (recovery box vs exhaust sink) and therefore knows the exact lots.
+        """
+        stock = self.balances[source]
+        for label, amount in lots.items():
+            require(type(amount) is int and amount > 0 and stock.get(label, 0) >= amount,
+                    container=source, label=label)
+            stock[label] -= amount
+            if stock[label] == 0:
+                del stock[label]
+        self.put(dest, lots)
+        return self.movement(domain, phase, source, dest, lots, reason, **data)
+
     def inject(self, domain, dest, label, amount):
         self.labels.append(label)
         lots = {label: amount} if amount else {}

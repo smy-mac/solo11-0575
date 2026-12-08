@@ -1,7 +1,7 @@
 from .input import Error
 
 
-def distribute(ledger, index, state, pressure):
+def distribute(ledger, index, state, pressure, rec=None):
     p, a, c = (f'{kind}{index}' for kind in 'PAC')
     previous = state['latched']
     locked = previous or pressure <= 1
@@ -33,7 +33,11 @@ def distribute(ledger, index, state, pressure):
                   latch='CONTINUED' if previous else 'NEW' if locked else 'CLEAR',
                   nominal=nominal, aux_before=aux, cylinder_room=room, actual=amount,
                   release=pressure >= 5, reasons=reasons)
-    result['entry'] = ledger.move('valve', 'valve', source, dest, amount, mode, **result)
+    if rec is not None:
+        result['entry'] = rec.transfer(ledger, 'valve', 'valve', source, dest, amount,
+                                       mode, **result)
+    else:
+        result['entry'] = ledger.move('valve', 'valve', source, dest, amount, mode, **result)
     return result
 
 
